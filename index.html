@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="SMAI — equipamento para atletas, clubes e academias. Protótipo demonstrativo de catálogo e solicitação de orçamento.">
+<title>SMAI BR — Master your sport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topline" id="announcement">EQUIPMENT BUILT FOR THE MAT <span>•</span> SINCE 1985 <span>•</span> SMAI BR</div>
+<header class="header" id="header"><div class="shell navrow">
+  <a href="#home" class="brand" aria-label="SMAI home"><span class="brand-mark">SMAI</span><span><span class="brand-name">SMAI<b class="br">BR</b></span><span class="brand-sub">MASTER YOUR SPORT</span></span></a>
+  <nav class="navlinks" id="desktopNav">
+    <a href="#home" data-nav="home">Início</a><a href="#catalog" data-nav="catalog">Catálogo</a><a href="#catalog?cat=gi" data-nav="gi">Uniformes</a><a href="#catalog?cat=protection" data-nav="protection">Proteções</a><a href="#wkf" data-nav="wkf">WKF Approved</a><a href="#about" data-nav="about">A SMAI</a>
+  </nav>
+  <div class="navtools">
+    <button class="lang-btn" id="langBtn" aria-label="Alterar idioma">PT <span>/</span> EN</button>
+    <button class="iconbtn" id="searchBtn" aria-label="Pesquisar"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg></button>
+    <button class="cart-trigger" id="cartBtn" aria-label="Abrir orçamento"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Orçamento <span class="cart-count" id="cartCount">0</span></button>
+    <button class="iconbtn mobile-toggle" id="mobileToggle" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</div></header>
+<main id="app"></main>
+<footer class="footer" id="siteFooter"><div class="shell"><div class="footer-grid">
+  <div class="footer-brand"><a href="#home" class="brand"><span class="brand-mark" style="background:#fff;color:#111">SMAI</span><span><span class="brand-name">SMAI<b class="br">BR</b></span><span class="brand-sub" style="color:#969a99">MASTER YOUR SPORT</span></span></a><p id="footerCopy">Equipamentos para quem leva o esporte a sério. Uma história construída no tatame, em academias e competições ao redor do mundo.</p></div>
+  <div class="footer-col"><h4 id="footerExplore">Explore</h4><a href="#catalog" data-t="allProducts">Todos os produtos</a><a href="#catalog?cat=gi" data-t="uniforms">Uniformes</a><a href="#catalog?cat=protection" data-t="protection">Proteções</a><a href="#wkf">WKF Approved</a></div>
+  <div class="footer-col"><h4 id="footerBrand">A marca</h4><a href="#about" data-t="about">Nossa história</a><a href="#faq" data-t="faq">Dúvidas frequentes</a><a href="#contact" data-t="contact">Contato</a></div>
+  <div class="footer-col"><h4 id="footerQuote">Atendimento</h4><a href="#catalog" data-t="browse">Explorar catálogo</a><a href="#quote" data-t="makeQuote">Montar orçamento</a><a href="#contact" data-t="talk">Fale com a equipe</a></div>
+</div><div class="footer-bottom"><span>© <span id="year"></span> SMAI BR · <span data-t="rights">Todos os direitos reservados</span></span><span data-t="prototype">Protótipo demonstrativo · Conteúdo sujeito à aprovação</span></div></div></footer>
+<div class="demo-warning" id="demoWarning">PROTÓTIPO DEMONSTRATIVO · CONTEÚDO FICTÍCIO</div>
+<div class="overlay" id="overlay"></div>
+<section class="search-panel" id="searchPanel" aria-label="Busca"><div class="shell"><div class="search-top"><span class="eyebrow" data-t="searchLabel">ENCONTRE SEU EQUIPAMENTO</span><button class="iconbtn" id="closeSearch" aria-label="Fechar busca"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="search-input"><input id="globalSearch" type="search" placeholder="O QUE VOCÊ PROCURA?" autocomplete="off"><button id="searchGo" data-t="searchGo">BUSCAR ↗</button></div></div></section>
+<aside class="mobile-menu" id="mobileMenu"><div class="mobile-menu-head"><a href="#home" class="brand"><span class="brand-mark">SMAI</span><span><span class="brand-name">SMAI<b class="br">BR</b></span><span class="brand-sub">MASTER YOUR SPORT</span></span></a><button class="iconbtn" id="closeMobile" aria-label="Fechar menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav id="mobileNav"></nav><div class="mobile-menu-foot">EST. 1985 · MASTER YOUR SPORT</div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script src="script.js" defer></script>
+</body>
+</html>
