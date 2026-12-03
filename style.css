@@ -4812,3 +4812,121 @@ input {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* Ajuste pontual dos cards: botão de adicionar fica dentro da área da imagem,
+   sem cobrir preço, título ou link de detalhes em telas pequenas. */
+.product-visual {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    isolation: isolate;
+}
+
+.product-visual .product-image {
+    display: block;
+    width: 100%;
+}
+
+.product-visual .quick-add {
+    position: absolute;
+    z-index: 5;
+    right: 10px;
+    bottom: 10px;
+    top: auto;
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+}
+
+.product-info {
+    position: relative;
+    min-width: 0;
+}
+
+.product-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+}
+
+.product-price,
+.product-link {
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+    .product-visual .quick-add {
+        right: 8px;
+        bottom: 8px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .product-foot {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+
+    .product-price {
+        display: block;
+        white-space: nowrap;
+        font-size: 12px;
+        line-height: 1.2;
+    }
+
+    .product-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: 8px;
+        line-height: 1.3;
+    }
+
+    .product-title {
+        min-height: 0;
+        line-height: 1.08;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 380px) {
+    .product-visual .quick-add {
+        right: 6px;
+        bottom: 6px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .product-info {
+        padding: 9px 7px 12px;
+    }
+
+    .product-foot {
+        gap: 5px;
+    }
+
+    .product-price {
+        font-size: 11px;
+    }
+
+    .product-link {
+        font-size: 7px;
+    }
+}
+
+@media (max-width: 700px) {
+    .product-image .image-label {
+        padding-right: 58px;
+        font-size: 7px;
+        line-height: 1.3;
+    }
+}
