@@ -1771,6 +1771,7 @@ img {
 }
 
 .quote-form input,
+.quote-form select,
 .quote-form textarea {
     width: 100%;
     background: #232729;
@@ -1782,9 +1783,37 @@ img {
     min-height: 42px
 }
 
+.quote-form select {
+    cursor: pointer
+}
+
+/* Opções do estado com fundo claro para não ficarem ilegíveis no menu nativo. */
+.quote-form select option {
+    background: #fff;
+    color: #111315
+}
+
 .quote-form textarea {
     resize: vertical;
     min-height: 80px
+}
+
+/* Mensagem de status do CEP (buscando, não encontrado, preenchido). */
+.quote-form .field-hint {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.4;
+    color: #8f9593
+}
+
+.quote-form .field-hint.error {
+    color: var(--red2)
+}
+
+.quote-form .field-hint:empty {
+    display: none
 }
 
 .quote-summary .btn {
@@ -2030,27 +2059,41 @@ img {
 }
 
 /* ANIMATION */
+/* O reveal usa animação (e não transition) para tocar mesmo quando a
+   classe .visible é aplicada antes do primeiro desenho da tela. */
 .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity .75s var(--ease), transform .75s var(--ease)
+    transform: translateY(28px)
 }
 
 .reveal.visible {
     opacity: 1;
-    transform: none
+    transform: none;
+    animation: revealIn .75s var(--ease) var(--reveal-delay, 0s) backwards
+}
+
+@keyframes revealIn {
+    from {
+        opacity: 0;
+        transform: translateY(28px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
 }
 
 .delay-1 {
-    transition-delay: .08s
+    --reveal-delay: .08s
 }
 
 .delay-2 {
-    transition-delay: .16s
+    --reveal-delay: .16s
 }
 
 .delay-3 {
-    transition-delay: .24s
+    --reveal-delay: .24s
 }
 
 .hero-content>* {
@@ -2825,37 +2868,8 @@ img {
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
-
-    *,
-    *:before,
-    *:after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important
-    }
-
-    .reveal {
-        opacity: 1;
-        transform: none
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    html {
-        scroll-behavior: auto
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important
-    }
-}
+/* Regras de "reduzir movimento" ficam no fim do arquivo, para não
+   desligarem todas as animações do site. */
 
 
 
@@ -3158,8 +3172,7 @@ body {
 
 /* categorias */
 .category-card {
-    border-radius: 0;
-    transition: none
+    border-radius: 0
 }
 
 .category-card:hover {
@@ -3440,11 +3453,13 @@ body {
 }
 
 .quote-form input,
+.quote-form select,
 .quote-form textarea {
     border-radius: 0
 }
 
 .quote-form input:focus,
+.quote-form select:focus,
 .quote-form textarea:focus {
     outline: 0;
     border-color: var(--red)
@@ -4431,6 +4446,7 @@ input {
     }
 
     .quote-form input,
+    .quote-form select,
     .quote-form textarea {
         width: 100%;
         min-width: 0;
@@ -4798,18 +4814,31 @@ input {
     }
 }
 
-/* Acessibilidade: remove animações não essenciais quando solicitado */
+/* Acessibilidade: em dispositivos com "reduzir movimento" ativo,
+   desligamos apenas animações contínuas e efeitos de zoom/deslocamento.
+   As animações de entrada e de revelação continuam funcionando. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto !important;
     }
 
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+    /* Animações contínuas/decorativas. */
+    .hero:before {
+        animation: none !important;
+    }
+
+    /* Zoom e deslocamentos no hover. */
+    .product-image img,
+    .editorial-photo img,
+    .category-card:before,
+    .quick-add {
+        transition: none !important;
+    }
+
+    .product-card:hover .product-image img,
+    .category-card:hover:before,
+    .editorial-photo:hover img {
+        transform: none !important;
     }
 }
 
